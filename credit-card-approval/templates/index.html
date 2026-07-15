@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Credit Card Approval Prediction System</h1>
+  <p class="lead">
+    An intelligent ML-powered web application that predicts whether a credit
+    card application will be <strong>approved</strong> or <strong>rejected</strong>
+    based on the applicant's demographic, employment and financial profile.
+  </p>
+  <a class="btn primary" href="{{ url_for('predict') }}">Try the Predictor →</a>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>📊 Data Analysis</h3>
+    <p>Trained on real-world credit application data with full EDA using Matplotlib &amp; Seaborn.</p>
+  </div>
+  <div class="card">
+    <h3>🤖 Multiple Models</h3>
+    <p>Compares Logistic Regression, Decision Tree, Random Forest and XGBoost — best model auto-selected.</p>
+  </div>
+  <div class="card">
+    <h3>⚡ Real-time Prediction</h3>
+    <p>Fill in a simple form and receive an instant approval decision with confidence score.</p>
+  </div>
+  <div class="card">
+    <h3>☁ Cloud Ready</h3>
+    <p>Deployable to IBM Cloud, Heroku, Render or any WSGI-compatible platform.</p>
+  </div>
+</section>
+{% endblock %}

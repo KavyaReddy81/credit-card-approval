@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result{% endblock %}
+{% block content %}
+<h1>Prediction Result</h1>
+
+{% if error %}
+  <div class="card error">
+    <h3>Error</h3>
+    <p>{{ error }}</p>
+    <a class="btn" href="{{ url_for('predict') }}">Try Again</a>
+  </div>
+{% else %}
+  <div class="card result {{ 'approved' if prediction == 1 else 'rejected' }}">
+    {% if prediction == 1 %}
+      <h2>✅ Approved</h2>
+      <p>The applicant is <strong>likely to be approved</strong> for a credit card.</p>
+    {% else %}
+      <h2>❌ Rejected</h2>
+      <p>The applicant is <strong>likely to be rejected</strong>.</p>
+    {% endif %}
+
+    {% if probability is not none %}
+      <p class="prob">Approval probability:
+        <strong>{{ '%.2f'|format(probability * 100) }}%</strong>
+      </p>
+    {% endif %}
+    <p class="meta">
+      Model used: <strong>{{ model_name }}</strong>
+      {% if model_accuracy %} (test accuracy {{ '%.2f'|format(model_accuracy * 100) }}%){% endif %}
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Submitted Inputs</h3>
+    <table class="inputs">
+      {% for k, v in inputs.items() %}
+        <tr><td>{{ k }}</td><td>{{ v }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <a class="btn primary" href="{{ url_for('predict') }}">Make Another Prediction</a>
+{% endif %}
+{% endblock %}

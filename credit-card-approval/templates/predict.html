@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Predict Approval{% endblock %}
+{% block content %}
+<h1>Credit Card Approval Prediction</h1>
+<p class="lead">Fill in the applicant details below.</p>
+
+<form method="POST" action="{{ url_for('predict') }}" class="form">
+  <div class="row">
+    <label>Gender
+      <select name="gender" required>
+        <option value="M">Male</option>
+        <option value="F">Female</option>
+      </select>
+    </label>
+    <label>Age (years)
+      <input type="number" name="age" min="18" max="100" value="35" required />
+    </label>
+  </div>
+
+  <div class="row">
+    <label>Own a Car?
+      <select name="own_car"><option value="Y">Yes</option><option value="N">No</option></select>
+    </label>
+    <label>Own Property?
+      <select name="own_realty"><option value="Y">Yes</option><option value="N">No</option></select>
+    </label>
+  </div>
+
+  <div class="row">
+    <label>Number of Children
+      <input type="number" name="children" min="0" max="20" value="0" required />
+    </label>
+    <label>Family Members
+      <input type="number" name="family_members" min="1" max="20" value="2" required />
+    </label>
+  </div>
+
+  <div class="row">
+    <label>Annual Income
+      <input type="number" name="income" step="0.01" min="0" value="180000" required />
+    </label>
+    <label>Years Employed
+      <input type="number" name="years_employed" step="0.1" min="0" max="60" value="5" required />
+    </label>
+  </div>
+
+  <div class="row">
+    <label>Income Type
+      <select name="income_type">
+        {% for v in income_types %}<option value="{{ v }}">{{ v }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Education Level
+      <select name="education">
+        {% for v in education_types %}<option value="{{ v }}">{{ v }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <div class="row">
+    <label>Family Status
+      <select name="family_status">
+        {% for v in family_statuses %}<option value="{{ v }}">{{ v }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Housing Type
+      <select name="housing">
+        {% for v in housing_types %}<option value="{{ v }}">{{ v }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <div class="row">
+    <label>Occupation
+      <select name="occupation">
+        {% for v in occupation_types %}<option value="{{ v }}">{{ v }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <button type="submit" class="btn primary">Predict Approval</button>
+</form>
+{% endblock %}
